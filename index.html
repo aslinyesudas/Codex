@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRoute</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>SafeRoute</h1>
+            <p>One tap for help.</p>
+        </header>
+
+        <div id="main-ui">
+            <button id="sos-btn">SOS</button>
+            <button id="fake-call-trigger">Simulate Fake Call</button>
+        </div>
+
+        <div id="success-screen" class="hidden">
+            <div class="check-icon">✓</div>
+            <h2>Alert Sent</h2>
+            <p>Your location is live on the dashboard.</p>
+            <button onclick="location.reload()">Reset</button>
+        </div>
+    </div>
+
+    <div id="incoming-call" class="hidden">
+        <div class="caller">
+            <div class="avatar">M</div>
+            <h2>Mom</h2>
+            <p>Incoming Call...</p>
+        </div>
+        <div class="call-buttons">
+            <button class="decline" onclick="closeCall()">Decline</button>
+            <button class="accept" onclick="closeCall()">Accept</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

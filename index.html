@@ -3,39 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafeRoute</title>
+    <title>SafeRoute | Emergency Navigator</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+
     <div class="app-container">
         <header>
             <h1>SafeRoute</h1>
-            <p>One tap for help.</p>
+            <p class="tagline">Your digital safety companion.</p>
         </header>
 
         <div id="main-ui">
             <button id="sos-btn">SOS</button>
+            
+            <p class="instruction">Tap SOS to broadcast location</p>
+            
             <button id="fake-call-trigger">Simulate Fake Call</button>
         </div>
 
         <div id="success-screen" class="hidden">
-            <div class="check-icon">✓</div>
-            <h2>Alert Sent</h2>
-            <p>Your location is live on the dashboard.</p>
-            <button onclick="location.reload()">Reset</button>
+            <div class="icon-circle">✓</div>
+            <h2>Help is Notified</h2>
+            <p>Your live coordinates have been sent to the emergency dashboard.</p>
+            <button class="reset-btn" onclick="location.reload()">Back to Home</button>
         </div>
     </div>
 
     <div id="incoming-call" class="hidden">
-        <div class="caller">
-            <div class="avatar">M</div>
+        <div class="caller-id">
+            <div class="user-avatar">M</div>
             <h2>Mom</h2>
             <p>Incoming Call...</p>
         </div>
-        <div class="call-buttons">
-            <button class="decline" onclick="closeCall()">Decline</button>
-            <button class="accept" onclick="closeCall()">Accept</button>
+        <div class="call-actions">
+            <button class="btn-decline" onclick="closeCall()">Decline</button>
+            <button class="btn-accept" onclick="closeCall()">Accept</button>
         </div>
     </div>
 
